@@ -30,6 +30,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             HttpServletResponse response,
             FilterChain filterChain) throws ServletException, IOException {
 
+        // Read the credentials for this request before continuing through the filter chain.
         String header = request.getHeader("Authorization");
 
         if (header == null || !header.regionMatches(true, 0, "Bearer ", 0, 7)

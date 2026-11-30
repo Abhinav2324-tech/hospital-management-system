@@ -22,18 +22,22 @@ public class PatientController {
     @PostMapping
     public ResponseEntity<PatientDto> addPatient(
             @Valid @RequestBody PatientDto request) {
+        // Build the HTTP response from the result of this operation.
         PatientDto patient = patientService.createPatient(request);
         URI location = URI.create("/api/patients/" + patient.getId());
+        // Build the HTTP response from the operation's result.
         return ResponseEntity.created(location).body(patient);
     }
 
     @GetMapping
     public ResponseEntity<List<PatientDto>> getAllPatients() {
+        // Build the HTTP response from the result of this operation.
         return ResponseEntity.ok(patientService.getAllPatients());
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<PatientDto> getPatientById(@PathVariable("id") Long id) {
+        // Build the HTTP response from the result of this operation.
         return ResponseEntity.ok(patientService.getPatientById(id));
     }
 
@@ -41,12 +45,15 @@ public class PatientController {
     public ResponseEntity<PatientDto> updatePatient(
             @PathVariable("id") Long id,
             @Valid @RequestBody PatientDto request) {
+        // Build the HTTP response from the result of this operation.
         return ResponseEntity.ok(patientService.updatePatient(id, request));
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletePatient(@PathVariable("id") Long id) {
+        // Build the HTTP response from the result of this operation.
         patientService.deletePatient(id);
+        // Build the HTTP response from the operation's result.
         return ResponseEntity.noContent().build();
     }
 }

@@ -10,6 +10,7 @@ import lombok.Getter;
 @AllArgsConstructor
 public class AuthResponse {
 
+    // These fields hold the values used by this class.
     private final String token;
     private final String message;
 }

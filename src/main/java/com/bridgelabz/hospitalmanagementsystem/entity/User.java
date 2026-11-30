@@ -15,6 +15,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class User {
 
+    // These fields hold the values used by this class.
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

@@ -23,7 +23,9 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<Map<String, String>> register(
             @Valid @RequestBody AuthRequest request) {
+        // Build the HTTP response from the result of this operation.
         authService.registerUser(request);
+        // Build the HTTP response from the operation's result.
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(Map.of("message", "User registered successfully"));
     }
@@ -31,6 +33,7 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(
             @Valid @RequestBody AuthRequest request) {
+        // Build the HTTP response from the result of this operation.
         return ResponseEntity.ok(authService.loginUser(request));
     }
 }

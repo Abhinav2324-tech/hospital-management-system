@@ -15,6 +15,7 @@ import lombok.Setter;
 @NoArgsConstructor
 public class AuthRequest {
 
+    // These fields hold the values used by this class.
     private String name;
 
     @NotBlank

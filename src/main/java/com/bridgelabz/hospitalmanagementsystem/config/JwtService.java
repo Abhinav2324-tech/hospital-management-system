@@ -27,6 +27,7 @@ public class JwtService {
     public JwtService(
             @Value("${jwt.secret}") String base64Secret,
             @Value("${jwt.expiration}") long expirationMillis) {
+        // Store the values needed by the JWT service.
         this.signingKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(base64Secret));
         this.expirationMillis = expirationMillis;
         this.parser = Jwts.parser()
@@ -36,6 +37,7 @@ public class JwtService {
     }
 
     public String generateToken(String email) {
+        // Use the supplied account details to create a token for later verification.
         Instant now = Instant.now();
 
         return Jwts.builder()
@@ -48,6 +50,7 @@ public class JwtService {
     }
 
     public String extractUsername(String token) {
+        // Read the account identifier from the token claims.
         Claims claims = parser.parseSignedClaims(token).getPayload();
         String email = claims.getSubject();
 

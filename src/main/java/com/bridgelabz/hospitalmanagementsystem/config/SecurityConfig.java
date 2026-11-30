@@ -23,6 +23,7 @@ public class SecurityConfig {
             HttpSecurity http, JwtService jwtService, UserRepository userRepository)
             throws Exception {
 
+        // Configure which routes require authentication and how requests are checked.
         JwtAuthenticationFilter jwtFilter =
                 new JwtAuthenticationFilter(jwtService, userRepository);
 

@@ -18,6 +18,7 @@ import lombok.Setter;
 @AllArgsConstructor
 public class PatientDto {
 
+    // These fields hold the values used by this class.
     private Long id;
 
     @NotBlank

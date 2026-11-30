@@ -24,6 +24,7 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     public void registerUser(AuthRequest request) {
+        // Check that the supplied account details can be registered before saving the new user.
         String name = request.getName() == null ? "" : request.getName().strip();
 
         if (name.isEmpty() || name.length() > 255) {
@@ -49,10 +50,12 @@ public class AuthService {
         user.setEmail(email);
         user.setPassword(passwordEncoder.encode(request.getPassword()));
         user.setRole(Role.USER);
+        // Persist the record so later requests can read the change.
         userRepository.save(user);
     }
 
     public String authenticate(AuthRequest request) {
+        // Look up the password used by this operation.
         if (!isValidPasswordLength(request.getPassword())) {
             throw invalidCredentials();
         }
@@ -69,16 +72,19 @@ public class AuthService {
     }
 
     private String normalizeEmail(String email) {
+        // Use a consistent form of the email address for account lookup.
         return email.strip().toLowerCase(Locale.ROOT);
     }
 
     private boolean isValidPasswordLength(String password) {
+        // Check the password bounds before handing the password to the authentication framework.
         return password != null
                 && password.length() >= 8
                 && password.getBytes(StandardCharsets.UTF_8).length <= 72;
     }
 
     private ResponseStatusException invalidCredentials() {
+        // Build the error used when the authentication details cannot be accepted.
         return new ResponseStatusException(
                 HttpStatus.UNAUTHORIZED, "Invalid email or password");
     }

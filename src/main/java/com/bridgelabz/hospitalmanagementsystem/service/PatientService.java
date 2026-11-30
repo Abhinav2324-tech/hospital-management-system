@@ -22,10 +22,12 @@ public class PatientService {
     public PatientDto createPatient(PatientDto request) {
         Patient patient = new Patient();
         copyPatientDetails(request, patient);
+        // Persist the record so later requests can read the change.
         return toDto(patientRepository.save(patient));
     }
 
     public List<PatientDto> getAllPatients() {
+        // Collect the processed values into the list returned by this operation.
         return patientRepository.findAll()
                 .stream()
                 .map(this::toDto)
@@ -38,23 +40,28 @@ public class PatientService {
 
     @Transactional
     public PatientDto updatePatient(Long id, PatientDto request) {
+        // Look up the patient used by this operation.
         Patient patient = findPatient(id);
         copyPatientDetails(request, patient);
+        // Persist the record so later requests can read the change.
         return toDto(patientRepository.save(patient));
     }
 
     @Transactional
     public void deletePatient(Long id) {
+        // Remove the selected record from storage.
         patientRepository.delete(findPatient(id));
     }
 
     private Patient findPatient(Long id) {
+        // Resolve the patient ID before the calling operation uses the record.
         return patientRepository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Patient not found with ID " + id));
     }
 
     private void copyPatientDetails(PatientDto request, Patient patient) {
+        // Copy the editable fields from the incoming patient data into the stored record.
         patient.setName(request.getName());
         patient.setAge(request.getAge());
         patient.setGender(request.getGender());
@@ -64,6 +71,7 @@ public class PatientService {
     }
 
     private PatientDto toDto(Patient patient) {
+        // Copy the fields needed at the API boundary into a separate response object.
         return new PatientDto(
                 patient.getId(),
                 patient.getName(),

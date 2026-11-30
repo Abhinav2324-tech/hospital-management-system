@@ -1,3 +1,7 @@
+/*
+ * Exercises patient persistence behavior and checks the expected results for
+ * the cases in this use case.
+ */
 package com.bridgelabz.hospitalmanagementsystem;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -16,6 +20,7 @@ class PatientPersistenceTests {
 
     @Test
     void removeAndReload() {
+        // Exercise remove and reload and check the expected outcome.
         var patient = save(patient("Mira"));
         entityManager.remove(patient);
         entityManager.flush();
@@ -27,12 +32,14 @@ class PatientPersistenceTests {
     EntityManager entityManager;
 
     private Patient save(Patient patient) {
+        // Exercise save and check the expected outcome.
         entityManager.persist(patient);
         entityManager.flush();
         return patient;
     }
 
             private Patient patient(String name) {
+                // Exercise patient and check the expected outcome.
                 var patient = new Patient();
                 patient.setName(name);
                 patient.setAge(24);
@@ -45,11 +52,13 @@ class PatientPersistenceTests {
 
     @Test
     void generatesAnIdForANewPatient() throws Exception {
+        // Exercise generates an ID for a new patient and check the expected outcome.
         assertNotNull(save(patient("Mira")).getId());
     }
 
     @Test
     void preservesTheDemographicFields() throws Exception {
+        // Check that the code preserves the demographic fields.
         var id = save(patient("Mira")).getId();
         entityManager.clear();
         var saved = entityManager.find(Patient.class, id);
@@ -60,6 +69,7 @@ class PatientPersistenceTests {
 
     @Test
     void preservesDiseaseAndContactDetails() throws Exception {
+        // Check that the code preserves disease and contact details.
         var id = save(patient("Mira")).getId();
         entityManager.clear();
         var saved = entityManager.find(Patient.class, id);
@@ -70,6 +80,7 @@ class PatientPersistenceTests {
 
     @Test
     void updatesTrackedPatientRecords() throws Exception {
+        // Check that the code updates tracked patient records.
         var patient = save(patient("Mira"));
         patient.setDisease("Recovered");
         entityManager.flush();
@@ -79,6 +90,7 @@ class PatientPersistenceTests {
 
     @Test
     void rejectsNullNames() throws Exception {
+        // Check that the code rejects null names.
         var patient = patient("Mira");
         patient.setName(null);
         assertThrows(jakarta.persistence.PersistenceException.class, () -> save(patient));

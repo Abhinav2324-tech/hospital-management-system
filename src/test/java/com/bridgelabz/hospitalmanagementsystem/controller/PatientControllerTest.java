@@ -1,13 +1,11 @@
 /*
- * Tests patient behavior by checking that the supported HTTP routes return
- * their expected statuses and response data.
+ * Checks protected patient routes, request validation, and authenticated access.
  */
-package com.bridgelabz.hospitalmanagementsystem;
+package com.bridgelabz.hospitalmanagementsystem.controller;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,7 +18,7 @@ import org.springframework.web.context.WebApplicationContext;
 
 @SpringBootTest
 @ActiveProfiles("test")
-class PatientRoutesTests {
+class PatientControllerTest {
 
     @Autowired
     WebApplicationContext context;

@@ -1,12 +1,9 @@
 /*
- * Exercises patient persistence behavior and checks the expected results for
- * the cases in this use case.
+ * Checks persistence and field behavior for patient records.
  */
-package com.bridgelabz.hospitalmanagementsystem;
+package com.bridgelabz.hospitalmanagementsystem.entity;
 
 import static org.junit.jupiter.api.Assertions.*;
-
-import com.bridgelabz.hospitalmanagementsystem.entity.Patient;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,7 +13,7 @@ import org.springframework.test.context.ActiveProfiles;
 @SpringBootTest
 @ActiveProfiles("test")
 @org.springframework.transaction.annotation.Transactional
-class PatientPersistenceTests {
+class PatientTest {
 
     @Test
     void removeAndReload() {

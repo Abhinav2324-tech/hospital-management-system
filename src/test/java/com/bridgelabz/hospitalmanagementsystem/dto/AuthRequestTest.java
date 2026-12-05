@@ -1,15 +1,12 @@
 /*
- * Exercises auth request behavior and checks the expected results for the
- * cases in this use case.
+ * Checks email and password validation for submitted credentials.
  */
-package com.bridgelabz.hospitalmanagementsystem;
+package com.bridgelabz.hospitalmanagementsystem.dto;
 
 import static org.junit.jupiter.api.Assertions.*;
-
-import com.bridgelabz.hospitalmanagementsystem.dto.AuthRequest;
 import org.junit.jupiter.api.Test;
 
-class AuthRequestTests {
+class AuthRequestTest {
 
     private AuthRequest request() {
         // Exercise request and check the expected outcome.

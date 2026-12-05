@@ -1,15 +1,12 @@
 /*
- * Exercises patient request behavior and checks the expected results for the
- * cases in this use case.
+ * Checks patient request constraints and edge cases.
  */
-package com.bridgelabz.hospitalmanagementsystem;
+package com.bridgelabz.hospitalmanagementsystem.dto;
 
 import static org.junit.jupiter.api.Assertions.*;
-
-import com.bridgelabz.hospitalmanagementsystem.dto.PatientDto;
 import org.junit.jupiter.api.Test;
 
-class PatientRequestTests {
+class PatientDtoTest {
 
     private PatientDto request() {
         // Exercise request and check the expected outcome.

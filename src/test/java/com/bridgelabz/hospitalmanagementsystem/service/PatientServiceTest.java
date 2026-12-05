@@ -1,13 +1,10 @@
 /*
- * Tests patient behavior by checking that the service returns the expected
- * results for its supported operations.
+ * Checks patient operations and field mapping through the service layer.
  */
-package com.bridgelabz.hospitalmanagementsystem;
+package com.bridgelabz.hospitalmanagementsystem.service;
 
 import static org.junit.jupiter.api.Assertions.*;
-
 import com.bridgelabz.hospitalmanagementsystem.dto.PatientDto;
-import com.bridgelabz.hospitalmanagementsystem.service.PatientService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -17,7 +14,7 @@ import org.springframework.web.server.ResponseStatusException;
 @SpringBootTest
 @ActiveProfiles("test")
 @org.springframework.transaction.annotation.Transactional
-class PatientServiceTests {
+class PatientServiceTest {
 
     @Autowired
     PatientService service;

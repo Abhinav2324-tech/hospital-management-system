@@ -1,17 +1,14 @@
 /*
- * Tests JWT behavior by checking that the service returns the expected
- * results for its supported operations.
+ * Checks token generation, subject validation, and rejected tokens.
  */
-package com.bridgelabz.hospitalmanagementsystem;
+package com.bridgelabz.hospitalmanagementsystem.config;
 
 import static org.junit.jupiter.api.Assertions.*;
-
-import com.bridgelabz.hospitalmanagementsystem.config.JwtService;
 import io.jsonwebtoken.JwtException;
 import java.util.Base64;
 import org.junit.jupiter.api.Test;
 
-class JwtServiceTests {
+class JwtServiceTest {
 
     private final JwtService service = new JwtService(key(1), 60000);
 
